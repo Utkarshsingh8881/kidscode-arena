@@ -7,7 +7,7 @@ import { authenticate, AuthRequest } from '../middleware/auth';
 
 const router = Router();
 const JWT_SECRET = process.env.JWT_SECRET || 'kidscode-arena-super-secret-key-2024';
-const JWT_EXPIRY = process.env.JWT_EXPIRY || '7d';
+const JWT_EXPIRY = (process.env.JWT_EXPIRY || '7d') as jwt.SignOptions['expiresIn'];
 
 // Register
 router.post('/register', async (req: Request, res: Response): Promise<void> => {
