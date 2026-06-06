@@ -14,6 +14,8 @@ import Leaderboard from './pages/Leaderboard';
 import AdminDashboard from './pages/AdminDashboard';
 import DevDashboard from './pages/DevDashboard';
 import Profile from './pages/Profile';
+import Notes from './pages/Notes';
+import Tutorials from './pages/Tutorials';
 import Layout from './components/Layout';
 
 function ProtectedRoute({ children, roles }: { children: React.ReactNode; roles?: string[] }) {
@@ -58,6 +60,8 @@ export default function App() {
           <Route path="/dev" element={<ProtectedRoute roles={['developer', 'admin']}><DevDashboard /></ProtectedRoute>} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/notes" element={<ProtectedRoute><Notes /></ProtectedRoute>} />
+          <Route path="/tutorials" element={<ProtectedRoute><Tutorials /></ProtectedRoute>} />
         </Route>
       </Routes>
     </Router>

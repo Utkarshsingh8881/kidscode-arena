@@ -31,7 +31,7 @@ interface AuthState {
     loadUser: () => void;
 }
 
-export const useAuthStore = create<AuthState>((set, get) => ({
+export const useAuthStore = create<AuthState>((set) => ({
     user: null,
     token: localStorage.getItem('token'),
     isLoading: false,

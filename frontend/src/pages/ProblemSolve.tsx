@@ -6,7 +6,7 @@ import { useAuthStore } from '../store/authStore';
 import api from '../lib/api';
 import {
     Play, Send, Lightbulb, RotateCcw, CheckCircle2, XCircle,
-    Clock, MemoryStick, ChevronLeft, ChevronDown, ChevronUp, Trophy, Loader2, Terminal
+    Clock, ChevronLeft, ChevronDown, ChevronUp, Trophy, Loader2, Terminal
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -20,7 +20,7 @@ const LANG_LABELS: Record<string, string> = {
 
 export default function ProblemSolve() {
     const { id } = useParams<{ id: string }>();
-    const { user, theme } = useAuthStore();
+    const { theme } = useAuthStore();
     const navigate = useNavigate();
     const isDark = theme === 'dark';
 
@@ -141,7 +141,7 @@ export default function ProblemSolve() {
     };
 
     return (
-        <div className="h-[calc(100vh-8rem)] flex flex-col gap-4">
+        <div className="flex flex-col gap-4" style={{ height: 'calc(100vh - 112px)' }}>
             {/* Header */}
             <div className="flex items-center gap-4 flex-shrink-0">
                 <button

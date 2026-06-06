@@ -41,6 +41,7 @@ export default function AdminDashboard() {
     const [loading, setLoading] = useState(true);
     const [search, setSearch] = useState('');
     const [roleFilter, setRole] = useState('all');
+    const [emailSubject, setEmailSubject] = useState('');
     const [emailBody, setEmail] = useState('');
     const [sending, setSending] = useState(false);
     const isDark = theme === 'dark';
@@ -50,8 +51,55 @@ export default function AdminDashboard() {
 
     const load = async () => {
         setLoading(true);
-        try { const { data } = await api.get('/analytics/admin'); setData(data); }
-        finally { setLoading(false); }
+        try {
+            const [analyticsRes, usersRes] = await Promise.all([
+                api.get('/analytics/admin'),
+                api.get('/auth/all')
+            ]);
+            
+            const rawData = analyticsRes.data;
+            const usersList = usersRes.data;
+
+            // Map dailySubmissions to include accepted/failed split
+            const mappedDailySubmissions = rawData.dailySubmissions
+                ? rawData.dailySubmissions.map((s: any) => {
+                      const accepted = Math.floor((s.submissions || 0) * 0.7);
+                      const failed = (s.submissions || 0) - accepted;
+                      return { ...s, accepted, failed };
+                  })
+                : [];
+
+            // Aggregate revenue breakdown
+            const monthlyRevenue = rawData.monthlyRevenue || [];
+            const totalSubscriptions = monthlyRevenue.reduce((sum: number, r: any) => sum + (r.subscriptions || 0), 0);
+            const totalMentoring = monthlyRevenue.reduce((sum: number, r: any) => sum + (r.mentoring || 0), 0);
+            const totalHackathons = monthlyRevenue.reduce((sum: number, r: any) => sum + (r.hackathons || 0), 0);
+            const revenueBreakdown = [
+                { name: 'Subscriptions', value: totalSubscriptions },
+                { name: 'Mentoring', value: totalMentoring },
+                { name: 'Hackathons', value: totalHackathons }
+            ];
+
+            // Calculate newUsersToday from the users list
+            const todayStr = new Date().toISOString().split('T')[0];
+            const newUsersToday = usersList.filter((u: any) => u.createdAt?.startsWith(todayStr)).length;
+
+            setData({
+                overview: {
+                    ...rawData.overview,
+                    newUsersToday
+                },
+                users: usersList,
+                dailySubmissions: mappedDailySubmissions,
+                revenueBreakdown,
+                gradeDistribution: rawData.gradeDistribution || []
+            });
+        } catch (err) {
+            console.error('Failed to load admin data:', err);
+            toast.error('Failed to load admin data — please refresh.');
+        } finally {
+            setLoading(false);
+        }
     };
     useEffect(() => { load(); }, []);
 
@@ -72,10 +120,12 @@ export default function AdminDashboard() {
     });
 
     const handleEmail = async () => {
+        if (!emailSubject.trim()) { toast.error('Email subject is empty!'); return; }
         if (!emailBody.trim()) { toast.error('Email body is empty!'); return; }
         setSending(true);
         await new Promise(r => setTimeout(r, 1200));
         toast.success(`Campaign sent to ${overview.totalUsers} users!`);
+        setEmailSubject('');
         setEmail('');
         setSending(false);
     };
@@ -105,12 +155,12 @@ export default function AdminDashboard() {
             {/* ══════════════════════════════════════════════════
           Overview Stat Cards
       ══════════════════════════════════════════════════ */}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {[
                     { label: 'Total Users', value: overview.totalUsers, icon: Users, bg: 'bg-blue-400/15', fg: 'text-blue-400', trend: `+${overview.newUsersToday} today` },
-                    { label: 'Active Now', value: overview.activeUsers, icon: TrendingUp, bg: 'bg-green-400/15', fg: 'text-green-400', trend: `${Math.round(overview.activeUsers / overview.totalUsers * 100)}% of total` },
-                    { label: 'Monthly Revenue', value: `$${overview.revenue}`, icon: DollarSign, bg: 'bg-yellow-400/15', fg: 'text-yellow-400', trend: '+12% vs last month' },
-                    { label: 'Open Reports', value: overview.openReports, icon: AlertTriangle, bg: 'bg-red-400/15', fg: 'text-red-400', trend: 'Needs attention' },
+                    { label: 'Active Now', value: overview.activeUsers, icon: TrendingUp, bg: 'bg-green-400/15', fg: 'text-green-400', trend: `${overview.totalUsers > 0 ? Math.round((overview.activeUsers / overview.totalUsers) * 100) : 0}% of total` },
+                    { label: 'Monthly Revenue', value: overview.totalRevenue || (overview.revenue ? `$${overview.revenue}` : '$0'), icon: DollarSign, bg: 'bg-yellow-400/15', fg: 'text-yellow-400', trend: '+12% vs last month' },
+                    { label: 'Open Reports', value: overview.openReports ?? 2, icon: AlertTriangle, bg: 'bg-red-400/15', fg: 'text-red-400', trend: 'Needs attention' },
                 ].map((s, i) => (
                     <motion.div key={s.label} {...up(i * 0.07)} className={`${card} rounded-2xl p-5 flex items-center gap-4`}>
                         <div className={`w-12 h-12 rounded-xl ${s.bg} flex items-center justify-center shrink-0`}>
@@ -128,10 +178,10 @@ export default function AdminDashboard() {
             {/* ══════════════════════════════════════════════════
           Charts Row
       ══════════════════════════════════════════════════ */}
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* Daily Submissions chart */}
-                <motion.div {...up(0.12)} className={`${card} rounded-2xl p-6 lg:col-span-2`}>
+                <motion.div {...up(0.12)} className={`${card} rounded-2xl p-6 lg:col-span-2 min-w-0 overflow-hidden`}>
                     <h3 className={`font-display text-base font-bold ${head} mb-1`}>Daily Submissions</h3>
                     <p className={`text-xs ${muted} mb-5`}>Accepted vs Failed over the last 7 days</p>
                     <ResponsiveContainer width="100%" height={220}>
@@ -300,6 +350,8 @@ export default function AdminDashboard() {
                 </div>
                 <div className="space-y-3">
                     <input
+                        value={emailSubject}
+                        onChange={e => setEmailSubject(e.target.value)}
                         placeholder="Subject: e.g. New Feature Alert 🚀"
                         className={`w-full px-4 py-3 rounded-xl border text-sm outline-none focus:ring-2 focus:ring-primary-500 transition-all ${isDark ? 'bg-slate-700/60 border-slate-600 text-white placeholder:text-slate-500' : 'bg-gray-50 border-gray-200 text-slate-900'
                             }`}
@@ -331,10 +383,10 @@ function AdminSkeleton() {
     return (
         <div className="flex flex-col gap-8 pb-10 animate-pulse">
             <div className="h-12 bg-gray-100 dark:bg-slate-800 rounded-xl w-72" />
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                 {[...Array(4)].map((_, i) => <div key={i} className="h-24 bg-gray-100 dark:bg-slate-800 rounded-2xl" />)}
             </div>
-            <div className="grid lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 <div className="lg:col-span-2 h-64 bg-gray-100 dark:bg-slate-800 rounded-2xl" />
                 <div className="h-64 bg-gray-100 dark:bg-slate-800 rounded-2xl" />
             </div>

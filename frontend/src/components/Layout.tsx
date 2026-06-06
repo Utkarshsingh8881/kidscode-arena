@@ -5,7 +5,7 @@ import { useAuthStore } from '../store/authStore';
 import {
     LayoutDashboard, Code2, Trophy, Users, BarChart2, Settings,
     LogOut, Moon, Sun, Menu, X, ChevronDown, Flame, Zap,
-    User, Shield, Wrench
+    User, Shield, Wrench, BookOpen, Monitor
 } from 'lucide-react';
 
 const studentNav = [
@@ -14,6 +14,8 @@ const studentNav = [
     { to: '/hackathons', label: 'Hackathons', icon: Trophy },
     { to: '/mentors', label: 'Mentors', icon: Users },
     { to: '/leaderboard', label: 'Leaderboard', icon: BarChart2 },
+    { to: '/notes', label: 'Notes', icon: BookOpen },
+    { to: '/tutorials', label: 'Tutorials', icon: Monitor },
 ];
 
 const adminNav = [
@@ -71,15 +73,15 @@ export default function Layout() {
     };
 
     return (
-        <div className={`min-h-screen flex flex-col ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
+        <div className={`min-h-screen flex flex-col w-full overflow-x-hidden ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
             {/* ── Top Navbar ── */}
             <header className={`sticky top-0 z-50 w-full border-b ${isDark ? 'bg-slate-900/98 border-slate-700' : 'bg-white/98 border-gray-200'} backdrop-blur-md`}>
-                <div className="w-full px-4 sm:px-6 lg:px-10">
-                    <div className="flex items-center h-16 gap-6">
+                <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-12 xl:px-16">
+                    <div className="flex items-center h-20 gap-4 sm:gap-8">
 
                         {/* Logo */}
                         <Link to="/dashboard" className="flex items-center gap-2.5 shrink-0">
-                            <div className="w-9 h-9 rounded-xl animated-gradient flex items-center justify-center text-white font-bold text-lg shadow-lg">K</div>
+                            <div className="w-9 h-9 rounded-xl animated-gradient flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary-500/25">K</div>
                             <div className="hidden sm:block">
                                 <span className={`font-display font-extrabold text-lg leading-none ${isDark ? 'text-white' : 'text-slate-900'}`}>KidsCode</span>
                                 <span className="block text-[10px] font-semibold text-primary-500 leading-none tracking-wider uppercase">Arena</span>
@@ -94,7 +96,7 @@ export default function Layout() {
                                     <Link
                                         key={item.to}
                                         to={item.to}
-                                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all duration-150 ${active
+                                        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-150 relative ${active
                                             ? `${isDark ? 'bg-primary-500/20 text-primary-400' : 'bg-primary-50 text-primary-700'}`
                                             : `${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-600 hover:text-slate-900 hover:bg-gray-100'}`
                                             }`}
@@ -105,7 +107,6 @@ export default function Layout() {
                                             <motion.div
                                                 layoutId="nav-active"
                                                 className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary-500 rounded-full"
-                                                style={{ position: 'absolute' }}
                                             />
                                         )}
                                     </Link>
@@ -117,13 +118,13 @@ export default function Layout() {
                         <div className="ml-auto flex items-center gap-2 sm:gap-3">
 
                             {/* Streak badge */}
-                            <div className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-orange-500/15 text-orange-400' : 'bg-orange-50 text-orange-600'}`}>
+                            <div className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold cursor-default ${isDark ? 'bg-orange-500/15 text-orange-400' : 'bg-orange-50 text-orange-600'}`}>
                                 <Flame size={15} className="text-orange-500" />
                                 {user?.streak || 0}d
                             </div>
 
                             {/* XP badge */}
-                            <div className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-yellow-500/15 text-yellow-400' : 'bg-yellow-50 text-yellow-600'}`}>
+                            <div className={`hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold cursor-default ${isDark ? 'bg-yellow-500/15 text-yellow-400' : 'bg-yellow-50 text-yellow-600'}`}>
                                 <Zap size={15} className="text-yellow-500" />
                                 {(user?.xp || 0).toLocaleString()} XP
                             </div>
@@ -160,7 +161,7 @@ export default function Layout() {
                                             animate={{ opacity: 1, y: 0, scale: 1 }}
                                             exit={{ opacity: 0, y: 8, scale: 0.96 }}
                                             transition={{ duration: 0.15 }}
-                                            className={`absolute right-0 top-full mt-2 w-72 rounded-2xl shadow-2xl border overflow-hidden ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
+                                            className={`fixed sm:absolute top-[76px] sm:top-full right-4 sm:right-0 sm:mt-2 w-[calc(100vw-2rem)] max-w-[320px] sm:w-72 rounded-2xl shadow-2xl border overflow-hidden z-[100] origin-top-right ${isDark ? 'bg-slate-800 border-slate-700' : 'bg-white border-gray-200'}`}
                                         >
                                             {/* Profile header */}
                                             <div className={`p-4 border-b ${isDark ? 'border-slate-700 bg-slate-700/40' : 'border-gray-100 bg-gray-50'}`}>
@@ -306,15 +307,17 @@ export default function Layout() {
             </header>
 
             {/* ── Page Content ── */}
-            <main className="flex-1 w-full">
-                <div className="w-full px-4 sm:px-6 lg:px-10 py-6 sm:py-8">
+            <main className="flex-1 w-full flex flex-col">
+                <div className="max-w-[1440px] mx-auto w-full flex-1 flex flex-col px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-8">
                     <Outlet />
                 </div>
             </main>
 
             {/* ── Footer ── */}
-            <footer className={`border-t py-6 px-6 text-center text-xs ${isDark ? 'border-slate-800/60 text-slate-600' : 'border-gray-200 text-slate-400'}`}>
-                © 2025 KidsCode Arena · Built with ❤️ for young coders everywhere
+            <footer className={`border-t py-6 text-center text-xs ${isDark ? 'border-slate-800/60 text-slate-600' : 'border-gray-200 text-slate-400'}`}>
+                <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
+                    © 2025 KidsCode Arena · Built with ❤️ for young coders everywhere
+                </div>
             </footer>
         </div>
     );
