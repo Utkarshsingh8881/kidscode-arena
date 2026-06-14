@@ -67,7 +67,7 @@ export default function Mentors() {
     ];
 
     return (
-        <div className="flex flex-col gap-12 relative">
+        <div className="flex flex-col gap-8 sm:gap-10 relative">
             {/* Background 3D elements */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
                 <FloatingOrb size={200} color={isDark ? '#8b5cf615' : '#8b5cf608'} x="80%" y="15%" blur={60} />
@@ -80,7 +80,7 @@ export default function Mentors() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                 <div>
-                    <div className="flex items-center gap-3 mb-1">
+                    <div className="flex items-center gap-3 mb-1 min-w-0">
                         <motion.div
                             whileHover={{ rotateY: 20, scale: 1.15 }}
                             style={{ transformStyle: 'preserve-3d' }}
@@ -88,7 +88,7 @@ export default function Mentors() {
                         >
                             <BookOpen size={20} className="text-white" />
                         </motion.div>
-                        <h1 className={`font-display text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>1:1 Mentoring</h1>
+                        <h1 className={`font-display text-2xl sm:text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>1:1 Mentoring</h1>
                     </div>
                     <p className={`text-sm mt-1 ${textMuted}`}>Book a session with expert coding mentors and supercharge your learning!</p>
                 </div>
@@ -166,9 +166,9 @@ export default function Mentors() {
                                             >
                                                 {booking.mentorAvatar || '👨‍💻'}
                                             </motion.div>
-                                            <div>
+                                            <div className="min-w-0">
                                                 <p className={`font-bold text-sm ${isDark ? 'text-white' : 'text-slate-900'}`}>{booking.mentorName}</p>
-                                                <p className={`text-xs ${textMuted}`}>{booking.date} at {booking.startTime}</p>
+                                                <p className={`text-xs truncate ${textMuted}`}>{booking.date} at {booking.startTime}</p>
                                             </div>
                                         </div>
                                         <div className="flex items-center gap-2">
@@ -228,7 +228,7 @@ export default function Mentors() {
                                         </div>
 
                                         <div className="p-6">
-                                            <div className="flex items-start gap-4 mb-4">
+                                            <div className="flex items-start gap-4 mb-4 min-w-0">
                                                 <motion.div
                                                     whileHover={{ rotateY: 20, scale: 1.15 }}
                                                     style={{ transformStyle: 'preserve-3d' }}
@@ -265,7 +265,7 @@ export default function Mentors() {
                                                     whileHover={{ scale: 1.08, rotateX: -3, boxShadow: '0 10px 25px rgba(99,102,241,0.25)' }}
                                                     whileTap={{ scale: 0.95 }}
                                                     style={{ transformStyle: 'preserve-3d' }}
-                                                    className="flex items-center gap-1.5 bg-gradient-to-r from-primary-600 to-accent-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl btn-glow"
+                                                    className="flex items-center justify-center gap-1.5 bg-gradient-to-r from-primary-600 to-accent-600 text-white text-xs font-bold px-4 py-2.5 rounded-xl btn-glow"
                                                 >
                                                     View Slots <ChevronRight size={14} />
                                                 </motion.button>
@@ -288,10 +288,10 @@ export default function Mentors() {
                         exit={{ opacity: 0, y: -10 }}
                         className="relative z-10"
                     >
-                        <div className="flex items-center justify-between mb-5">
+                        <div className="flex items-start justify-between gap-3 mb-5">
                             <h2 className={`font-display text-xl font-bold flex items-center gap-2 ${isDark ? 'text-white' : 'text-slate-900'}`}>
                                 <span className="w-6 h-6 rounded-md bg-blue-500/15 flex items-center justify-center"><Calendar size={14} className="text-blue-500" /></span>
-                                Available Slots — {selectedMentor.username}
+                                <span className="min-w-0">Available Slots - {selectedMentor.username}</span>
                             </h2>
                             <button
                                 onClick={() => setSelectedMentor(null)}

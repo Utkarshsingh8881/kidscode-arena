@@ -55,19 +55,19 @@ export default function Landing() {
         <div className="min-h-screen bg-slate-950 overflow-hidden">
             {/* ── Navbar ── */}
             <nav className="fixed top-0 left-0 right-0 z-50 backdrop-blur-2xl bg-slate-950/70 border-b border-white/5">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-                    <Link to="/" className="flex items-center gap-2.5">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 w-full">
+                    <Link to="/" className="flex items-center gap-2.5 min-w-0">
                         <div className="w-9 h-9 rounded-xl animated-gradient flex items-center justify-center text-white font-bold text-lg shadow-lg shadow-primary-500/20">K</div>
-                        <span className="font-display text-xl font-bold text-white">KidsCode <span className="gradient-text">Arena</span></span>
+                        <span className="font-display text-lg sm:text-xl font-bold text-white truncate">KidsCode <span className="gradient-text">Arena</span></span>
                     </Link>
                     <div className="hidden md:flex items-center gap-8 text-sm font-medium text-slate-400">
                         <a href="#features" className="hover:text-white transition-colors">Features</a>
                         <a href="#how-it-works" className="hover:text-white transition-colors">How It Works</a>
                         <a href="#testimonials" className="hover:text-white transition-colors">Stories</a>
                     </div>
-                    <div className="flex items-center gap-3">
-                        <Link to="/login" className="text-sm font-medium text-slate-300 hover:text-white transition-colors px-4 py-2 rounded-xl hover:bg-white/5">Sign In</Link>
-                        <Link to="/register" className="text-sm font-semibold bg-gradient-to-r from-primary-600 to-accent-600 text-white px-5 py-2.5 rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition-all btn-glow">
+                    <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <Link to="/login" className="text-sm font-medium text-slate-300 hover:text-white transition-colors px-3 sm:px-4 py-2 rounded-xl hover:bg-white/5 whitespace-nowrap shrink-0">Sign In</Link>
+                        <Link to="/register" className="hidden sm:inline-flex text-sm font-semibold bg-gradient-to-r from-primary-600 to-accent-600 text-white px-5 py-2.5 rounded-xl hover:shadow-lg hover:shadow-primary-500/25 transition-all btn-glow whitespace-nowrap shrink-0">
                             Start Free
                         </Link>
                     </div>
@@ -75,7 +75,7 @@ export default function Landing() {
             </nav>
 
             {/* ── Hero Section ── */}
-            <section ref={heroRef} className="relative pt-32 pb-20 min-h-screen flex items-center overflow-hidden">
+            <section ref={heroRef} className="relative pt-28 sm:pt-32 pb-16 sm:pb-20 min-h-screen flex flex-col items-center justify-center overflow-hidden">
                 <HeroScene3D />
                 <StarField count={50} />
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900/50 to-slate-950" />
@@ -89,7 +89,7 @@ export default function Landing() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5 }}
-                        className="inline-flex items-center gap-2 bg-white/5 text-primary-300 text-sm font-semibold px-5 py-2.5 rounded-full mb-8 border border-white/10 backdrop-blur-sm"
+                        className="inline-flex items-center justify-center gap-2 bg-white/5 text-primary-300 text-xs sm:text-sm font-semibold px-4 sm:px-5 py-2.5 rounded-full mb-7 sm:mb-8 border border-white/10 backdrop-blur-sm max-w-full"
                     >
                         🔥 #1 Coding Platform for Kids (Grade 3–12) <Sparkles size={14} className="text-yellow-400" />
                     </motion.div>
@@ -99,7 +99,7 @@ export default function Landing() {
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.1 }}
-                        className="font-display text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-6"
+                        className="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-[1.1] mb-5 sm:mb-6"
                     >
                         <span className="text-white">Learn to Code.</span>
                         <br />
@@ -111,7 +111,7 @@ export default function Landing() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.2 }}
-                        className="text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed"
+                        className="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto mb-8 sm:mb-10 leading-relaxed"
                     >
                         The most exciting coding platform built for students aged 8–17.
                         Solve problems, win hackathons, earn badges, and grow with expert mentors!
@@ -122,20 +122,20 @@ export default function Landing() {
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.3 }}
-                        className="flex flex-col sm:flex-row gap-4 justify-center mb-8"
+                        className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center mb-8"
                     >
-                        <Link to="/register">
-                            <GlowButton className="group inline-flex items-center gap-2 font-bold text-lg px-8 py-4 shine-effect">
+                        <Link to="/register" className="w-full sm:w-auto">
+                            <GlowButton className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 font-bold text-base sm:text-lg px-6 sm:px-8 py-3.5 sm:py-4 shine-effect">
                                 <Sparkles size={18} className="group-hover:rotate-12 transition-transform" />
                                 Start Coding for Free
                                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
                             </GlowButton>
                         </Link>
-                        <Link to="/login">
+                        <Link to="/login" className="w-full sm:w-auto">
                             <motion.div
                                 whileHover={{ scale: 1.03 }}
                                 whileTap={{ scale: 0.97 }}
-                                className="group inline-flex items-center gap-2 bg-white/5 backdrop-blur-xl text-white font-bold text-lg px-8 py-4 rounded-2xl border border-white/10 hover:border-primary-500/30 transition-all"
+                                className="group inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-white/5 backdrop-blur-xl text-white font-bold text-base sm:text-lg px-6 sm:px-8 py-3.5 sm:py-4 rounded-2xl border border-white/10 hover:border-primary-500/30 transition-all"
                             >
                                 <Play size={18} /> Demo Login
                             </motion.div>
@@ -150,7 +150,7 @@ export default function Landing() {
                         className="flex flex-wrap items-center justify-center gap-3 text-sm text-slate-500 mb-8"
                     >
                         {['✅ Free to start', '🔒 Safe for kids', '🌍 Used in 50+ countries', '⭐ 4.9/5 parent rating'].map(badge => (
-                            <span key={badge} className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/5 text-xs">
+                            <span key={badge} className="flex items-center gap-1.5 bg-white/5 px-3 py-1.5 rounded-full border border-white/5 text-xs text-center">
                                 {badge}
                             </span>
                         ))}
@@ -192,7 +192,7 @@ export default function Landing() {
             {/* ── Stats ── */}
             <section className="py-16 relative overflow-hidden">
                 <div className="absolute inset-0 animated-gradient opacity-90" />
-                <div className="relative max-w-5xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6">
+                <div className="relative max-w-5xl mx-auto px-4 grid grid-cols-2 lg:grid-cols-4 gap-6 w-full">
                     {stats.map((stat, i) => (
                         <motion.div
                             key={stat.label}
@@ -215,7 +215,7 @@ export default function Landing() {
                 <div className="absolute inset-0 bg-gradient-to-b from-slate-950 via-slate-900 to-slate-950" />
                 <FloatingOrb size={200} color="#6366f115" x="50%" y="50%" blur={80} />
 
-                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div className="text-center mb-16">
                         <motion.div
                             initial={{ opacity: 0, y: 20 }}
@@ -259,7 +259,7 @@ export default function Landing() {
                 <FloatingOrb size={250} color="#fbbf2415" x="50%" y="50%" blur={80} />
                 <StarField count={20} />
 
-                <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div className="text-center mb-14">
                         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                             <span className="text-sm font-bold text-yellow-400 uppercase tracking-widest mb-3 block">Gamified Progress</span>
@@ -293,7 +293,7 @@ export default function Landing() {
             <section id="how-it-works" className="py-24 relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-900" />
 
-                <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div className="text-center mb-16">
                         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                             <span className="text-sm font-bold text-green-400 uppercase tracking-widest mb-3 block">Simple Setup</span>
@@ -333,7 +333,7 @@ export default function Landing() {
                 <FloatingOrb size={200} color="#ec489915" x="70%" y="40%" blur={70} />
                 <StarField count={20} />
 
-                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div className="text-center mb-16">
                         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
                             <span className="text-sm font-bold text-pink-400 uppercase tracking-widest mb-3 block">Real Stories</span>
@@ -405,7 +405,7 @@ export default function Landing() {
 
             {/* ── Footer ── */}
             <footer className="bg-black text-slate-500 py-12">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
                     <div className="flex flex-col md:flex-row justify-between items-center gap-6">
                         <div className="flex items-center gap-3">
                             <div className="w-9 h-9 rounded-xl animated-gradient flex items-center justify-center text-white font-bold text-lg shadow-lg">K</div>

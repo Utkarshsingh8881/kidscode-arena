@@ -281,9 +281,9 @@ export function GlowButton({
                 boxShadow: '0 15px 35px rgba(99, 102, 241, 0.25)',
             }}
             whileTap={{ scale: 0.97 }}
-            className={`relative bg-gradient-to-r ${gradient} text-white rounded-2xl transition-all duration-300 ${className}`}
+            className={`relative bg-gradient-to-r ${gradient} text-white rounded-2xl transition-all duration-300 whitespace-nowrap shrink-0 ${className}`}
         >
-            <span className="relative z-10">{children}</span>
+            <span className="relative z-10 flex items-center justify-center gap-2 w-full h-full">{children}</span>
         </motion.button>
     );
 }

@@ -82,7 +82,7 @@ export default function Login() {
             </div>
 
             {/* Right panel — 3D Form */}
-            <div className="flex-1 flex items-center justify-center p-6 bg-gray-50 dark:bg-slate-950 relative">
+            <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gray-50 dark:bg-slate-950 relative">
                 <StarField count={15} />
                 <motion.div
                     initial={{ opacity: 0, y: 30, rotateX: 5 }}
@@ -120,10 +120,10 @@ export default function Login() {
                                         whileHover={{ scale: 1.02, rotateX: -2, boxShadow: '0 8px 20px rgba(0,0,0,0.08)' }}
                                         whileTap={{ scale: 0.98 }}
                                         style={{ transformStyle: 'preserve-3d' }}
-                                        className="w-full flex items-center justify-between px-3 py-2 bg-white dark:bg-slate-800 rounded-xl text-sm hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors border border-gray-200 dark:border-slate-600 group"
+                                        className="w-full grid grid-cols-[auto_1fr_auto] items-center gap-3 px-3 py-2.5 bg-white dark:bg-slate-800 rounded-xl text-sm hover:bg-blue-50 dark:hover:bg-slate-700 transition-colors border border-gray-200 dark:border-slate-600 group text-left"
                                     >
-                                        <span className="font-semibold text-slate-700 dark:text-slate-300">{acc.role}</span>
-                                        <span className="text-slate-400 dark:text-slate-500 text-xs">{acc.desc}</span>
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300 whitespace-nowrap">{acc.role}</span>
+                                        <span className="text-slate-400 dark:text-slate-500 text-xs truncate">{acc.desc}</span>
                                         <ArrowRight size={14} className="text-blue-500 opacity-0 group-hover:opacity-100 transition-opacity" />
                                     </motion.button>
                                 ))}
@@ -136,7 +136,7 @@ export default function Login() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm"
+                                className="flex items-start gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm"
                             >
                                 <AlertCircle size={16} />
                                 {error}

@@ -40,7 +40,7 @@ export default function Leaderboard() {
     const rest = leaders.slice(3);
 
     return (
-        <div className="flex flex-col gap-12 relative">
+        <div className="flex flex-col gap-8 sm:gap-10 relative">
             {/* Background 3D elements */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
                 <FloatingOrb size={250} color={isDark ? '#fbbf2415' : '#fbbf2408'} x="70%" y="20%" blur={70} />
@@ -53,7 +53,7 @@ export default function Leaderboard() {
             {/* Header */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                 <div>
-                    <div className="flex items-center gap-3 mb-1">
+                    <div className="flex items-center gap-3 mb-1 min-w-0">
                         <motion.div
                             whileHover={{ rotateY: 20, scale: 1.15 }}
                             style={{ transformStyle: 'preserve-3d' }}
@@ -61,7 +61,7 @@ export default function Leaderboard() {
                         >
                             <Trophy size={20} className="text-white" />
                         </motion.div>
-                        <h1 className={`font-display text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>Global Leaderboard</h1>
+                        <h1 className={`font-display text-2xl sm:text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>Global Leaderboard</h1>
                     </div>
                     <p className={`text-sm mt-1 ${textMuted}`}>Top coders ranked by XP. Can you reach #1?</p>
                 </div>
@@ -82,7 +82,7 @@ export default function Leaderboard() {
                         <div className="absolute -right-10 -top-10 w-40 h-40 bg-white/10 rounded-full" />
                         <div className="absolute right-20 -bottom-8 w-24 h-24 bg-white/5 rounded-full" />
                         <Floating3DShape shape="cube" size={20} color="#ffffff" x="80%" y="10%" delay={0} />
-                        <div className="relative flex items-center gap-5">
+                        <div className="relative flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
                             <motion.div
                                 initial={{ rotateX: -90, opacity: 0 }}
                                 animate={{ rotateX: 0, opacity: 1 }}
@@ -92,8 +92,8 @@ export default function Leaderboard() {
                             >
                                 <span className="text-white/40 text-3xl">#</span>{myRank}
                             </motion.div>
-                            <div className="h-12 w-px bg-white/20" />
-                            <div className="flex items-center gap-3">
+                            <div className="hidden sm:block h-12 w-px bg-white/20" />
+                            <div className="flex items-center gap-3 min-w-0">
                                 <motion.div
                                     whileHover={{ rotateY: 15, scale: 1.1 }}
                                     style={{ transformStyle: 'preserve-3d' }}
@@ -118,7 +118,7 @@ export default function Leaderboard() {
             ) : (
                 <>
                     {/* ═══ Top 3 — Premium 3D Podium ═══ */}
-                    <div className="grid grid-cols-3 gap-4 sm:gap-6 items-end pt-8 relative z-10" style={{ perspective: '800px' }}>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 sm:items-end pt-2 sm:pt-8 relative z-10" style={{ perspective: '800px' }}>
                         {/* Display order: 2nd, 1st, 3rd */}
                         {[1, 0, 2].map((displayIdx) => {
                             const leader = top3[displayIdx];
@@ -195,7 +195,7 @@ export default function Leaderboard() {
 
                                         {/* Podium bar with 3D */}
                                         <div
-                                            className={`w-full rounded-b-xl bg-gradient-to-b ${config.gradient} relative overflow-hidden`}
+                                            className={`hidden sm:block w-full rounded-b-xl bg-gradient-to-b ${config.gradient} relative overflow-hidden`}
                                             style={{ height: config.height }}
                                         >
                                             <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
@@ -230,7 +230,7 @@ export default function Leaderboard() {
                                         boxShadow: isDark ? '0 15px 40px rgba(0,0,0,0.3)' : '0 15px 40px rgba(0,0,0,0.08)',
                                     }}
                                     style={{ transformStyle: 'preserve-3d' }}
-                                    className={`${card} border rounded-2xl px-5 py-4 flex items-center gap-4 ${isMe ? 'ring-2 ring-primary-500 ring-offset-1 dark:ring-offset-slate-950' : ''} group transition-all`}
+                                    className={`${card} border rounded-2xl px-4 sm:px-5 py-4 flex items-center gap-3 sm:gap-4 ${isMe ? 'ring-2 ring-primary-500 ring-offset-1 dark:ring-offset-slate-950' : ''} group transition-all`}
                                 >
                                     <span className={`text-sm font-display font-extrabold w-8 text-center ${actualRank <= 5 ? 'text-primary-500' : textMuted}`}>
                                         #{actualRank}

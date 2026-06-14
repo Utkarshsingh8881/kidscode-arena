@@ -64,7 +64,7 @@ export default function Problems() {
     );
 
     const card = isDark ? 'bg-slate-800/60 border-slate-700/80 backdrop-blur-xl' : 'bg-white/80 border-gray-200/80 backdrop-blur-xl';
-    const select = `px-3 py-2.5 rounded-xl text-sm border font-medium ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all cursor-pointer`;
+    const select = `flex-1 min-w-[150px] px-3 py-2.5 rounded-xl text-sm border font-medium ${isDark ? 'bg-slate-800 border-slate-700 text-white' : 'bg-white border-gray-300 text-slate-900'} focus:outline-none focus:ring-2 focus:ring-primary-500 transition-all cursor-pointer`;
 
     const solved = new Set(user?.solvedProblems || []);
     const easyCount = filtered.filter(p => p.difficulty === 'easy').length;
@@ -72,7 +72,7 @@ export default function Problems() {
     const hardCount = filtered.filter(p => p.difficulty === 'hard').length;
 
     return (
-        <div className="flex flex-col gap-12 relative">
+        <div className="flex flex-col gap-8 sm:gap-10 relative">
             {/* Background 3D elements */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
                 <FloatingOrb size={200} color={isDark ? '#3b82f615' : '#3b82f608'} x="80%" y="15%" blur={60} />
@@ -85,7 +85,7 @@ export default function Problems() {
             {/* Header with 3D icon */}
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
                 <div>
-                    <div className="flex items-center gap-3 mb-1">
+                    <div className="flex items-center gap-3 mb-1 min-w-0">
                         <motion.div
                             whileHover={{ rotateY: 20, scale: 1.15 }}
                             style={{ transformStyle: 'preserve-3d' }}
@@ -93,7 +93,7 @@ export default function Problems() {
                         >
                             <Target size={20} className="text-white" />
                         </motion.div>
-                        <h1 className={`font-display text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
+                        <h1 className={`font-display text-2xl sm:text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>
                             Problem Bank
                         </h1>
                     </div>
@@ -101,7 +101,7 @@ export default function Problems() {
                         Sharpen your skills. Pick a challenge and start coding!
                     </p>
                 </div>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 sm:justify-end">
                     <Sparkles size={14} className="text-yellow-500" />
                     <span className={`text-xs font-medium ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         {solved.size} of {filtered.length} completed
@@ -137,7 +137,7 @@ export default function Problems() {
                 <div className={`${card} border rounded-2xl p-5`}>
                     <div className="flex flex-wrap gap-3 items-center">
                         {/* Search */}
-                        <div className="relative flex-1 min-w-[220px]">
+                        <div className="relative flex-1 min-w-full sm:min-w-[260px]">
                             <Search size={16} className={`absolute left-3.5 top-1/2 -translate-y-1/2 ${isDark ? 'text-slate-500' : 'text-slate-400'}`} />
                             <input
                                 value={search}
@@ -179,7 +179,7 @@ export default function Problems() {
                                 onClick={() => { setDifficulty(''); setGrade(''); setLanguage(''); setTopic(''); setSearch(''); }}
                                 whileHover={{ scale: 1.05 }}
                                 whileTap={{ scale: 0.95 }}
-                                className="text-xs font-semibold text-red-500 hover:text-red-700 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors border border-red-200 dark:border-red-900/30"
+                                className="flex-1 sm:flex-none text-xs font-semibold text-red-500 hover:text-red-700 px-3 py-2.5 rounded-xl hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors border border-red-200 dark:border-red-900/30"
                             >
                                 Clear All ✕
                             </motion.button>
@@ -230,7 +230,7 @@ export default function Problems() {
                                 style={{ transformStyle: 'preserve-3d' }}
                                 className={`${card} border rounded-2xl p-4 sm:p-5 transition-all duration-300 group ${isSolved ? 'opacity-75' : ''} ${!isLocked ? 'cursor-pointer' : 'opacity-60'}`}
                             >
-                                <div className="flex items-center gap-4">
+                                <div className="flex items-start sm:items-center gap-3 sm:gap-4">
                                     {/* 3D Status icon */}
                                     <div className="shrink-0">
                                         {isLocked ? (
@@ -261,7 +261,7 @@ export default function Problems() {
                                         <div className="flex items-center gap-2.5 flex-wrap">
                                             <Link
                                                 to={isLocked ? '#' : `/problems/${problem.id}`}
-                                                className={`font-semibold text-[15px] hover:text-primary-600 dark:hover:text-primary-400 transition-colors ${isDark ? 'text-white' : 'text-slate-900'} ${isSolved ? 'line-through opacity-70' : ''}`}
+                                                className={`font-semibold text-[15px] leading-snug hover:text-primary-600 dark:hover:text-primary-400 transition-colors ${isDark ? 'text-white' : 'text-slate-900'} ${isSolved ? 'line-through opacity-70' : ''}`}
                                             >
                                                 {problem.title}
                                             </Link>
@@ -307,7 +307,7 @@ export default function Problems() {
 
                                     {/* Arrow */}
                                     {!isLocked && (
-                                        <Link to={`/problems/${problem.id}`} className="shrink-0 text-slate-300 dark:text-slate-600 group-hover:text-primary-500 group-hover:translate-x-1 transition-all">
+                                        <Link to={`/problems/${problem.id}`} className="shrink-0 mt-2 sm:mt-0 text-slate-300 dark:text-slate-600 group-hover:text-primary-500 group-hover:translate-x-1 transition-all">
                                             <ChevronRight size={20} />
                                         </Link>
                                     )}

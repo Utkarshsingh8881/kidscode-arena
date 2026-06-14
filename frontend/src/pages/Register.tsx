@@ -80,7 +80,7 @@ export default function Register() {
             </div>
 
             {/* Right panel — 3D Form */}
-            <div className="flex-1 flex items-center justify-center p-6 bg-gray-50 dark:bg-slate-950 overflow-y-auto relative">
+            <div className="flex-1 flex items-center justify-center p-4 sm:p-6 bg-gray-50 dark:bg-slate-950 overflow-y-auto relative">
                 <FloatingOrb size={150} color="#6366f110" x="80%" y="15%" blur={50} />
                 <FloatingOrb size={120} color="#ec489908" x="10%" y="70%" blur={40} />
 
@@ -113,7 +113,7 @@ export default function Register() {
                             <motion.div
                                 initial={{ opacity: 0, y: -10 }}
                                 animate={{ opacity: 1, y: 0 }}
-                                className="flex items-center gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm"
+                                className="flex items-start gap-2 p-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl text-red-700 dark:text-red-400 text-sm"
                             >
                                 <AlertCircle size={16} />
                                 {error}
@@ -125,7 +125,7 @@ export default function Register() {
                             <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
                                 Choose your avatar
                             </label>
-                            <div className="flex flex-wrap gap-2" style={{ perspective: '600px' }}>
+                            <div className="grid grid-cols-6 gap-2" style={{ perspective: '600px' }}>
                                 {avatars.map((av) => (
                                     <motion.button
                                         key={av}
@@ -134,7 +134,7 @@ export default function Register() {
                                         whileHover={{ scale: 1.2, rotateY: 20, z: 20 }}
                                         whileTap={{ scale: 0.9 }}
                                         style={{ transformStyle: 'preserve-3d' }}
-                                        className={`text-2xl p-2 rounded-xl transition-all ${form.avatar === av ? 'ring-2 ring-primary-500 bg-primary-50 dark:bg-primary-900/30 scale-110 shadow-lg shadow-primary-500/20' : 'hover:bg-gray-100 dark:hover:bg-slate-800'}`}
+                                        className={`aspect-square text-2xl p-2 rounded-xl transition-all ${form.avatar === av ? 'ring-2 ring-primary-500 bg-primary-50 dark:bg-primary-900/30 scale-110 shadow-lg shadow-primary-500/20' : 'hover:bg-gray-100 dark:hover:bg-slate-800'}`}
                                     >
                                         {av}
                                     </motion.button>

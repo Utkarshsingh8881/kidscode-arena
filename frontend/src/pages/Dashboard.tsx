@@ -68,7 +68,7 @@ export default function Dashboard() {
     ];
 
     return (
-        <div className="flex flex-col gap-12 w-full relative">
+        <div className="flex flex-col gap-8 sm:gap-10 w-full relative">
             {/* Background 3D elements */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
                 <FloatingOrb size={200} color={isDark ? '#6366f115' : '#6366f108'} x="80%" y="10%" blur={60} />
@@ -80,7 +80,7 @@ export default function Dashboard() {
             {/* ══════════════════════════════════════════════════
           Section 1 — Welcome Banner (3D)
       ══════════════════════════════════════════════════ */}
-            <motion.div {...up(0)} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2 relative z-10"
+            <motion.div {...up(0)} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1 relative z-10"
             >
                 <div>
                     <h1 className={`font-display text-2xl sm:text-3xl font-extrabold leading-tight ${head}`}>
@@ -98,7 +98,7 @@ export default function Dashboard() {
                 >
                     <Link
                         to="/problems"
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold px-5 py-3 rounded-xl hover:shadow-lg hover:opacity-95 transition-all text-sm shrink-0"
+                        className="inline-flex w-full sm:w-auto items-center justify-center gap-2 bg-gradient-to-r from-primary-600 to-accent-600 text-white font-semibold px-5 py-3 rounded-xl hover:shadow-lg hover:opacity-95 transition-all text-sm shrink-0"
                     >
                         <Code2 size={16} />
                         Start Solving
@@ -119,7 +119,7 @@ export default function Dashboard() {
                 ].map((s, i) => (
                     <TiltCard key={s.label} intensity={12} className="rounded-2xl">
                         <motion.div {...up(i * 0.07)}
-                            className={`${card} rounded-2xl p-6 flex items-center gap-5 shadow-xl ${s.glow}`}
+                            className={`${card} rounded-2xl p-5 sm:p-6 flex items-center gap-4 sm:gap-5 shadow-xl ${s.glow}`}
                         >
                             <motion.div
                                 animate={{ y: [0, -4, 0] }}
@@ -154,10 +154,10 @@ export default function Dashboard() {
 
                 {/* Profile card */}
                 <TiltCard intensity={8} className="rounded-2xl">
-                    <motion.div {...up(0.12)} className={`${card} rounded-2xl p-8 flex flex-col gap-6`}>
+                    <motion.div {...up(0.12)} className={`${card} rounded-2xl p-5 sm:p-7 flex flex-col gap-6`}>
 
                         {/* Avatar + name */}
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 min-w-0">
                             <motion.div
                                 whileHover={{ rotateY: 20, scale: 1.1 }}
                                 style={{ transformStyle: 'preserve-3d' }}
@@ -165,7 +165,7 @@ export default function Dashboard() {
                             >
                                 {profile.avatar}
                             </motion.div>
-                            <div>
+                            <div className="min-w-0">
                                 <h3 className={`font-display text-lg font-bold leading-tight ${head}`}>{profile.username}</h3>
                                 <p className={`text-sm ${muted}`}>Grade {profile.grade}</p>
                                 <div className="flex items-center gap-2 mt-1.5">
@@ -266,7 +266,7 @@ export default function Dashboard() {
                 {/* Weekly chart */}
                 <TiltCard intensity={5} className="lg:col-span-2 rounded-2xl min-w-0">
                     <motion.div {...up(0.18)} className={`${card} rounded-2xl p-6 sm:p-8 flex flex-col gap-6 min-w-0 overflow-hidden`}>
-                        <div className="flex items-start justify-between">
+                        <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                             <div>
                                 <h3 className={`font-display text-base font-bold ${head}`}>Weekly Activity</h3>
                                 <p className={`text-xs ${muted} mt-0.5`}>Problems solved & XP earned this week</p>
@@ -315,8 +315,8 @@ export default function Dashboard() {
           Section 4 — Activity Heatmap  (full width)
       ══════════════════════════════════════════════════ */}
             <TiltCard intensity={4} className="rounded-2xl relative z-10">
-                <motion.div {...up(0.22)} className={`${card} rounded-2xl p-8`}>
-                    <div className="flex items-center justify-between mb-5">
+                <motion.div {...up(0.22)} className={`${card} rounded-2xl p-5 sm:p-7`}>
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
                         <div>
                             <h3 className={`font-display text-base font-bold ${head}`}>Activity Heatmap</h3>
                             <p className={`text-xs ${muted} mt-0.5`}>Your coding activity over the last 12 weeks</p>
@@ -391,10 +391,10 @@ export default function Dashboard() {
 
                 {/* Problem breakdown */}
                 <TiltCard intensity={8} className="rounded-2xl">
-                    <motion.div {...up(0.34)} className={`${card} rounded-2xl p-6 h-full`}>
+                    <motion.div {...up(0.34)} className={`${card} rounded-2xl p-5 sm:p-6 h-full`}>
                         <h3 className={`font-display text-base font-bold ${head}`}>Problem Breakdown</h3>
                         <p className={`text-[11px] ${muted} mt-0.5 mb-5`}>Solved by difficulty level</p>
-                        <div className="flex items-center gap-4">
+                        <div className="flex items-center gap-4 min-w-0">
                             <PieChart width={112} height={112}>
                                 <Pie data={diffData} cx="50%" cy="50%" innerRadius={32} outerRadius={52}
                                     dataKey="value" paddingAngle={4} startAngle={90} endAngle={-270}>
@@ -422,7 +422,7 @@ export default function Dashboard() {
 
                 {/* Badges with 3D flip */}
                 <TiltCard intensity={8} className="rounded-2xl">
-                    <motion.div {...up(0.40)} className={`${card} rounded-2xl p-6 h-full`}>
+                    <motion.div {...up(0.40)} className={`${card} rounded-2xl p-5 sm:p-6 h-full`}>
                         <div className="flex items-center justify-between mb-5">
                             <div>
                                 <h3 className={`font-display text-base font-bold ${head}`}>Badges</h3>
@@ -464,7 +464,7 @@ export default function Dashboard() {
                     <span className="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full block" />
                     <span className="absolute right-32 bottom-0 w-20 h-20 bg-white/5  rounded-full block" />
                     <Floating3DShape shape="diamond" size={30} color="#ffffff" x="70%" y="5%" delay={0} />
-                    <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5">
+                        <div className="relative flex flex-col sm:flex-row items-start sm:items-center gap-5">
                         <motion.span
                             animate={{ rotateY: [0, 360] }}
                             transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
@@ -483,7 +483,7 @@ export default function Dashboard() {
                         >
                             <Link
                                 to="/hackathons"
-                                className="shrink-0 bg-white text-orange-700 font-bold px-7 py-3 rounded-xl shadow-xl text-sm inline-block"
+                                className="shrink-0 w-full sm:w-auto text-center bg-white text-orange-700 font-bold px-7 py-3 rounded-xl shadow-xl text-sm inline-block"
                             >
                                 Join Now →
                             </Link>

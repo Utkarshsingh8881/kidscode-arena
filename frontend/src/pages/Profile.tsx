@@ -36,7 +36,7 @@ export default function Profile() {
     ];
 
     return (
-        <div className="flex flex-col gap-6 w-full pb-10">
+        <div className="flex flex-col gap-5 sm:gap-6 w-full pb-8">
 
             {/* ── Back link ── */}
             <Link to="/dashboard"
@@ -55,7 +55,7 @@ export default function Profile() {
                 </div>
 
                 {/* Profile info */}
-                <div className="px-6 sm:px-8 pb-8">
+                <div className="px-5 sm:px-8 pb-7 sm:pb-8">
                     <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 -mt-12 mb-6">
                         {/* Avatar */}
                         <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-primary-400 to-accent-500
@@ -80,8 +80,8 @@ export default function Profile() {
 
                     {/* Name & meta */}
                     <h1 className={`font-display text-2xl sm:text-3xl font-extrabold ${heading} mb-2`}>{user?.username}</h1>
-                    <div className="flex flex-wrap gap-4 mb-6">
-                        <span className={`flex items-center gap-1.5 text-sm ${muted}`}><Mail size={14} /> {user?.email}</span>
+                    <div className="flex flex-wrap gap-x-4 gap-y-2 mb-6">
+                        <span className={`flex items-center gap-1.5 min-w-0 text-sm ${muted}`}><Mail size={14} /> <span className="truncate">{user?.email}</span></span>
                         <span className={`flex items-center gap-1.5 text-sm ${muted}`}><BookOpen size={14} /> Grade {user?.grade}</span>
                         <span className={`flex items-center gap-1.5 text-sm ${muted}`}><Calendar size={14} /> Member since 2024</span>
                     </div>
@@ -111,7 +111,7 @@ export default function Profile() {
                     <motion.div key={s.label}
                         initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: i * 0.07 }}
-                        className={`${card} rounded-2xl p-5 flex flex-col items-center text-center gap-3`}>
+                        className={`${card} rounded-2xl p-4 sm:p-5 flex flex-col items-center text-center gap-3`}>
                         <div className={`w-11 h-11 rounded-xl ${s.bg} flex items-center justify-center shrink-0`}>
                             <s.icon size={20} className={s.color} />
                         </div>
@@ -172,7 +172,7 @@ export default function Profile() {
                             <h3 className="font-display text-xl font-extrabold">Unlock Pro Access</h3>
                             <p className="text-white/80 text-sm mt-1">Hard problems, 2× XP, early hackathon access, and ad-free coding.</p>
                         </div>
-                        <button className="shrink-0 bg-white text-primary-700 font-bold px-6 py-3 rounded-xl hover:shadow-xl hover:scale-105 active:scale-95 transition-all text-sm">
+                        <button className="shrink-0 w-full sm:w-auto bg-white text-primary-700 font-bold px-6 py-3 rounded-xl hover:shadow-xl hover:scale-105 active:scale-95 transition-all text-sm">
                             Upgrade to Pro →
                         </button>
                     </div>

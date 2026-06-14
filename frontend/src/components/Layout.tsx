@@ -76,8 +76,8 @@ export default function Layout() {
         <div className={`min-h-screen flex flex-col w-full overflow-x-hidden ${isDark ? 'bg-slate-950' : 'bg-slate-50'}`}>
             {/* ── Top Navbar ── */}
             <header className={`sticky top-0 z-50 w-full border-b ${isDark ? 'bg-slate-900/98 border-slate-700' : 'bg-white/98 border-gray-200'} backdrop-blur-md`}>
-                <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-8 lg:px-12 xl:px-16">
-                    <div className="flex items-center h-20 gap-4 sm:gap-8">
+                <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-12">
+                    <div className="flex items-center h-[4.5rem] sm:h-20 gap-3 lg:gap-6">
 
                         {/* Logo */}
                         <Link to="/dashboard" className="flex items-center gap-2.5 shrink-0">
@@ -89,14 +89,14 @@ export default function Layout() {
                         </Link>
 
                         {/* Desktop Nav Links */}
-                        <nav className="hidden md:flex items-center gap-1 flex-1">
+                        <nav className="hidden lg:flex items-center gap-1 flex-1 min-w-0">
                             {navItems.map(item => {
                                 const active = location.pathname === item.to || (item.to !== '/dashboard' && location.pathname.startsWith(item.to));
                                 return (
                                     <Link
                                         key={item.to}
                                         to={item.to}
-                                        className={`flex items-center gap-2 px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-150 relative ${active
+                                        className={`flex items-center gap-2 px-2.5 xl:px-3 py-2 rounded-xl text-sm font-semibold transition-all duration-150 relative whitespace-nowrap ${active
                                             ? `${isDark ? 'bg-primary-500/20 text-primary-400' : 'bg-primary-50 text-primary-700'}`
                                             : `${isDark ? 'text-slate-400 hover:text-white hover:bg-slate-800' : 'text-slate-600 hover:text-slate-900 hover:bg-gray-100'}`
                                             }`}
@@ -255,7 +255,7 @@ export default function Layout() {
 
                             {/* Mobile menu toggle */}
                             <button
-                                className={`md:hidden p-2 rounded-xl ${isDark ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-gray-100 text-slate-600'}`}
+                                className={`lg:hidden p-2 rounded-xl ${isDark ? 'hover:bg-slate-800 text-slate-400' : 'hover:bg-gray-100 text-slate-600'}`}
                                 onClick={() => setMobileOpen(!mobileOpen)}
                             >
                                 {mobileOpen ? <X size={20} /> : <Menu size={20} />}
@@ -270,7 +270,7 @@ export default function Layout() {
                                 initial={{ height: 0, opacity: 0 }}
                                 animate={{ height: 'auto', opacity: 1 }}
                                 exit={{ height: 0, opacity: 0 }}
-                                className={`md:hidden overflow-hidden border-t ${isDark ? 'border-slate-700' : 'border-gray-200'}`}
+                                className={`lg:hidden overflow-hidden border-t ${isDark ? 'border-slate-700' : 'border-gray-200'}`}
                             >
                                 <nav className="flex flex-col gap-1 py-3">
                                     {navItems.map(item => {
@@ -291,11 +291,11 @@ export default function Layout() {
                                         );
                                     })}
                                     {/* Mobile XP + Streak */}
-                                    <div className="flex gap-2 px-4 pt-2">
-                                        <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-orange-500/15 text-orange-400' : 'bg-orange-50 text-orange-600'}`}>
+                                    <div className="grid grid-cols-2 gap-2 px-4 pt-2">
+                                        <div className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-orange-500/15 text-orange-400' : 'bg-orange-50 text-orange-600'}`}>
                                             <Flame size={14} /> {user?.streak || 0}d streak
                                         </div>
-                                        <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-yellow-500/15 text-yellow-400' : 'bg-yellow-50 text-yellow-600'}`}>
+                                        <div className={`flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl text-sm font-bold ${isDark ? 'bg-yellow-500/15 text-yellow-400' : 'bg-yellow-50 text-yellow-600'}`}>
                                             <Zap size={14} /> {(user?.xp || 0).toLocaleString()} XP
                                         </div>
                                     </div>
@@ -308,14 +308,14 @@ export default function Layout() {
 
             {/* ── Page Content ── */}
             <main className="flex-1 w-full flex flex-col">
-                <div className="max-w-[1440px] mx-auto w-full flex-1 flex flex-col px-4 sm:px-8 lg:px-12 xl:px-16 py-6 sm:py-8">
+                <div className="max-w-[1440px] mx-auto w-full flex-1 flex flex-col px-4 sm:px-6 lg:px-10 xl:px-12 py-5 sm:py-7">
                     <Outlet />
                 </div>
             </main>
 
             {/* ── Footer ── */}
             <footer className={`border-t py-6 text-center text-xs ${isDark ? 'border-slate-800/60 text-slate-600' : 'border-gray-200 text-slate-400'}`}>
-                <div className="max-w-[1600px] mx-auto px-6 sm:px-8 lg:px-12 xl:px-16">
+                <div className="max-w-[1440px] mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-12">
                     © 2025 KidsCode Arena · Built with ❤️ for young coders everywhere
                 </div>
             </footer>

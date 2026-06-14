@@ -47,6 +47,13 @@
   box-sizing: border-box;
 }
 
+html, body, #root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -55,6 +62,37 @@ body {
   font-family: var(--font-family-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: #020617; /* slate-950 */
+}
+
+button,
+a,
+select,
+input,
+textarea {
+  min-width: 0;
+}
+
+button,
+a {
+  touch-action: manipulation;
+}
+
+img,
+svg,
+canvas,
+video {
+  max-width: 100%;
+}
+
+/* Launch polish: keep the energetic visual language, but use tighter,
+   more predictable card geometry across the app. */
+.rounded-2xl {
+  border-radius: 0.5rem !important;
+}
+
+.rounded-xl {
+  border-radius: 0.5rem !important;
 }
 
 /* Custom scrollbar */

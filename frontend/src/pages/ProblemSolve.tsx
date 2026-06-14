@@ -141,9 +141,9 @@ export default function ProblemSolve() {
     };
 
     return (
-        <div className="flex flex-col gap-4" style={{ height: 'calc(100vh - 112px)' }}>
+        <div className="flex flex-col gap-4 min-h-[calc(100vh-12rem)] lg:h-[calc(100vh-12rem)]">
             {/* Header */}
-            <div className="flex items-center gap-4 flex-shrink-0">
+            <div className="flex flex-wrap items-center gap-3 sm:gap-4 flex-shrink-0">
                 <button
                     onClick={() => navigate('/problems')}
                     className={`flex items-center gap-1.5 text-sm font-medium ${isDark ? 'text-slate-400 hover:text-white' : 'text-slate-600 hover:text-slate-900'} transition-colors`}
@@ -164,7 +164,7 @@ export default function ProblemSolve() {
                         </span>
                     </div>
                 </div>
-                <div className={`flex items-center gap-1.5 text-sm font-mono font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'} bg-gray-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl`}>
+                <div className={`ml-auto flex items-center gap-1.5 text-sm font-mono font-semibold ${isDark ? 'text-slate-400' : 'text-slate-500'} bg-gray-100 dark:bg-slate-800 px-3 py-1.5 rounded-xl`}>
                     <Clock size={14} />
                     {formatTime(timer)}
                 </div>
@@ -192,7 +192,7 @@ export default function ProblemSolve() {
                     </div>
 
                     {/* Content */}
-                    <div className="flex-1 overflow-y-auto p-5">
+                    <div className="flex-1 overflow-y-auto p-4 sm:p-5">
                         {activeTab === 'problem' ? (
                             <div className="space-y-4">
                                 {/* Topics */}

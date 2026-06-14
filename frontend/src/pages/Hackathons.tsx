@@ -47,7 +47,7 @@ function HackathonCard({ hack, onRegister, userId, theme }: any) {
                 initial={{ opacity: 0, y: 30, rotateX: 8 }}
                 animate={{ opacity: 1, y: 0, rotateX: 0 }}
                 transition={{ type: 'spring', stiffness: 100 }}
-                className={`${card} border rounded-2xl p-8 h-full relative overflow-hidden`}
+                className={`${card} border rounded-2xl p-5 sm:p-6 h-full relative overflow-hidden`}
             >
                 {/* Subtle 3D accent */}
                 {status === 'active' && (
@@ -55,13 +55,13 @@ function HackathonCard({ hack, onRegister, userId, theme }: any) {
                 )}
 
                 <div className="flex items-start justify-between gap-4 mb-4">
-                    <div>
+                    <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-2">
                             <div className={`w-2 h-2 rounded-full ${sc.dot}`} />
                             <span className={`text-xs font-bold px-2.5 py-1 rounded-full ${sc.bg} ${sc.text} capitalize`}>{status}</span>
                             {hack.isPremium && <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-yellow-500/10 text-yellow-400">⭐ Premium</span>}
                         </div>
-                        <h3 className={`font-display text-lg font-bold ${isDark ? 'text-white' : 'text-slate-900'}`}>{hack.title}</h3>
+                        <h3 className={`font-display text-lg font-bold leading-snug ${isDark ? 'text-white' : 'text-slate-900'}`}>{hack.title}</h3>
                         <p className={`text-sm mt-1 leading-relaxed ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>{hack.description}</p>
                     </div>
                     <motion.div
@@ -75,18 +75,18 @@ function HackathonCard({ hack, onRegister, userId, theme }: any) {
                 </div>
 
                 {/* Info grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-4">
-                    <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-4">
+                    <div className={`flex items-center gap-2 min-w-0 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         <Calendar size={14} />
-                        <span>{start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
+                        <span className="truncate">{start.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}</span>
                     </div>
-                    <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div className={`flex items-center gap-2 min-w-0 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         <Users size={14} />
-                        <span>{hack.participantCount} participants</span>
+                        <span className="truncate">{hack.participantCount} participants</span>
                     </div>
-                    <div className={`flex items-center gap-2 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
+                    <div className={`flex items-center gap-2 min-w-0 text-sm ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                         <Clock size={14} />
-                        <span>{hack.problems?.length || 0} problems</span>
+                        <span className="truncate">{hack.problems?.length || 0} problems</span>
                     </div>
                 </div>
 
@@ -184,7 +184,7 @@ export default function Hackathons() {
     const ended = hackathons.filter(h => h.status === 'ended');
 
     return (
-        <div className="flex flex-col gap-12 relative">
+        <div className="flex flex-col gap-8 sm:gap-10 relative">
             {/* Background 3D */}
             <div className="fixed inset-0 pointer-events-none overflow-hidden" style={{ zIndex: 0 }}>
                 <FloatingOrb size={200} color={isDark ? '#f59e0b15' : '#f59e0b08'} x="75%" y="15%" blur={60} />
@@ -196,7 +196,7 @@ export default function Hackathons() {
 
             {/* Header */}
             <div className="relative z-10">
-                <div className="flex items-center gap-3 mb-1">
+                <div className="flex items-center gap-3 mb-1 min-w-0">
                     <motion.span
                         animate={{ rotateY: [0, 360] }}
                         transition={{ duration: 8, repeat: Infinity, ease: 'linear' }}
@@ -205,7 +205,7 @@ export default function Hackathons() {
                     >
                         🏆
                     </motion.span>
-                    <h1 className={`font-display text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>Hackathons</h1>
+                    <h1 className={`font-display text-2xl sm:text-3xl font-extrabold ${isDark ? 'text-white' : 'text-slate-900'}`}>Hackathons</h1>
                 </div>
                 <p className={`text-sm mt-1 ${isDark ? 'text-slate-400' : 'text-slate-500'}`}>
                     Weekend coding contests every Saturday & Sunday. Compete, win, and earn certificates!
